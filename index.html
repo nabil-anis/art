@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>artfsy_craftfsy — Portfolio</title>
+
+  <!-- Tailwind CDN + dark mode config -->
+  <script>
+    // Tailwind dark mode uses class on <html>
+    document.documentElement.classList.toggle(
+      'dark',
+      localStorage.theme === 'dark' ||
+      (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)
+    );
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class', theme: { extend: {
+      colors: {
+        canvas: '#FAF7F2',
+        ink: '#1A1A1A',
+        washYellow: '#E3B23C',
+        washRed: '#9B2C2C'
+      },
+      boxShadow: {
+        soft: '0 6px 24px rgba(17,17,17,0.08)'
+      }
+    }}}
+  </script>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root { --grain: url('data:image/svg+xml;utf8,\
+      <svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 220 220">\
+      <filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/></filter>\
+      <rect width="220" height="220" filter="url(%23n)" opacity="0.05"/></svg>'); }
+    body { font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    h1,h2,h3,h4 { font-family: "Playfair Display", Georgia, serif; }
+  </style>
+</head>
+
+<body class="bg-canvas text-ink dark:bg-[#0b0b0b] dark:text-[#eaeaea] selection:bg-yellow-200/60 selection:text-ink">
+  <!-- Decorative watercolor washes (subtle, non-neon) -->
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10">
+    <div class="absolute -top-12 -left-12 w-64 h-64 rounded-full blur-2xl opacity-15 mix-blend-multiply"
+         style="background: radial-gradient(60% 60% at 50% 50%, #E3B23C33 0%, #E3B23C00 70%);"></div>
+    <div class="absolute -bottom-16 -right-16 w-80 h-80 rounded-full blur-3xl opacity-15 mix-blend-multiply"
+         style="background: radial-gradient(60% 60% at 50% 50%, #9B2C2C26 0%, #9B2C2C00 70%);"></div>
+    <div class="absolute inset-0" style="background-image: var(--grain); background-size: 220px 220px;"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-5">
+    <nav class="flex items-center justify-between rounded-2xl border border-black/5 dark:border-white/10 bg-white/70 dark:bg-white/5 backdrop-blur-md px-4 py-3 shadow-soft">
+      <a href="#top" class="group inline-flex items-baseline gap-2">
+        <span class="inline-flex h-7 w-7 items-center justify-center rounded-full ring-1 ring-black/10 dark:ring-white/15 bg-[rgba(227,178,60,0.18)] text-[13px] font-semibold">ac</span>
+        <div>
+          <div class="font-semibold tracking-wide">artfsy_craftfsy</div>
+          <div class="text-[11px] text-black/60 dark:text-white/60 -mt-0.5">paint · craft · delight</div>
+        </div>
+      </a>
+
+      <div class="hidden sm:flex items-center gap-6 text-sm">
+        <a href="#work" class="hover:underline underline-offset-4">Work</a>
+        <a href="#about" class="hover:underline underline-offset-4">About</a>
+        <a href="#contact" class="hover:underline underline-offset-4">Contact</a>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="themeToggle" class="rounded-full border border-black/10 dark:border-white/15 px-3 py-1.5 text-sm hover:bg-black/5 dark:hover:bg-white/10" aria-label="Toggle dark mode">
+          <span id="themeLabel">Dark</span> ⏺
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section id="top" class="max-w-4xl mx-auto px-6 sm:px-8 lg:px-10 text-center pt-14 pb-12">
+    <h1 class="text-3xl sm:text-4xl md:text-5xl leading-tight">
+      Have an idea in mind?<br class="hidden sm:block" />
+      <span class="whitespace-nowrap">I’ll bring it to life on canvas.</span>
+    </h1>
+    <p class="mt-4 text-sm sm:text-base text-black/70 dark:text-white/70">
+      Quiet hands. Bold colors. Work that breathes. <span class="italic">Yes, I clean my brushes.</span>
+    </p>
+
+    <div class="mt-7 flex justify-center gap-3">
+      <a href="#work" class="rounded-full px-5 py-2 text-sm font-semibold border border-black/10 dark:border-white/15 bg-white/70 dark:bg-white/5 hover:bg-black/5 dark:hover:bg-white/10">View Work</a>
+      <a href="#contact" class="rounded-full px-5 py-2 text-sm font-semibold text-[#4a3e1a] dark:text-yellow-200 bg-[#f5f0d6] dark:bg-yellow-900/30 hover:bg-[#e6dfb3] dark:hover:bg-yellow-900/50 border border-black/5 dark:border-white/10">Commission</a>
+    </div>
+  </section>
+
+  <!-- Work (Video Gallery) -->
+  <section id="work" class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10 pb-20">
+    <div class="flex items-end justify-between flex-wrap gap-3 mb-6">
+      <h2 class="text-xl sm:text-2xl">Gallery — in motion</h2>
+      <p class="text-sm text-black/60 dark:text-white/60">Tap a piece to view it larger. No neon. Plenty of soul.</p>
+    </div>
+
+    <!-- Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Card -->
+      <figure class="group rounded-2xl overflow-hidden border border-black/10 dark:border-white/10 bg-white/60 dark:bg-white/5 hover:shadow-soft transition">
+        <button class="block w-full text-left open-video" data-type="mp4" data-src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" aria-label="Open video Crimson Reflection">
+          <div class="relative">
+            <video class="w-full aspect-[4/5] object-cover" muted playsinline preload="metadata" poster="https://placehold.co/800x1000/eee/313131?text=Crimson+Reflection">
+              <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4" />
+            </video>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/30 via-black/0 to-transparent opacity-0 group-hover:opacity-100 transition"></div>
+            <div class="absolute bottom-3 left-3 right-3 text-white/95 opacity-0 group-hover:opacity-100 transition">
+              <figcaption class="text-sm font-medium">Crimson Reflection</figcaption>
+              <p class="text-xs text-white/80">Oil on canvas, 2024 · red for pulse</p>
+            </div>
+          </div>
+        </button>
+      </figure>
+
+      <!-- YouTube example -->
+      <figure class="group rounded-2xl overflow-hidden border border-black/10 dark:border-white/10 bg-white/60 dark:bg-white/5 hover:shadow-soft transition">
+        <button class="block w-full text-left open-video" data-type="youtube" data-src="https://www.youtube.com/watch?v=ysz5S6PUM-U" aria-label="Open video Golden Hour">
+          <div class="relative">
+            <img class="w-full aspect-[4/5] object-cover" src="https://img.youtube.com/vi/ysz5S6PUM-U/hqdefault.jpg" alt="Golden Hour video thumbnail" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/30 via-black/0 to-transparent opacity-0 group-hover:opacity-100 transition"></div>
+            <div class="absolute bottom-3 left-3 right-3 text-white/95 opacity-0 group-hover:opacity-100 transition">
+              <figcaption class="text-sm font-medium">Golden Hour</figcaption>
+              <p class="text-xs text-white/80">Watercolor, 2024 · yellow for light</p>
+            </div>
+            <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+              <span class="rounded-full bg-black/60 backdrop-blur px-3 py-1 text-white text-xs">Play</span>
+            </div>
+          </div>
+        </button>
+      </figure>
+
+      <!-- Another mp4 -->
+      <figure class="group rounded-2xl overflow-hidden border border-black/10 dark:border-white/10 bg-white/60 dark:bg-white/5 hover:shadow-soft transition">
+        <button class="block w-full text-left open-video" data-type="mp4" data-src="https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4" aria-label="Open video Portrait Study">
+          <div class="relative">
+            <video class="w-full aspect-[4/5] object-cover" muted playsinline preload="metadata" poster="https://placehold.co/800x1000/e9e4d8/313131?text=Portrait+Study">
+              <source src="https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4" type="video/mp4" />
+            </video>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/30 via-black/0 to-transparent opacity-0 group-hover:opacity-100 transition"></div>
+            <div class="absolute bottom-3 left-3 right-3 text-white/95 opacity-0 group-hover:opacity-100 transition">
+              <figcaption class="text-sm font-medium">Portrait Study</figcaption>
+              <p class="text-xs text-white/80">Charcoal & acrylic, 2023 · restraint > noise</p>
+            </div>
+          </div>
+        </button>
+      </figure>
+    </div>
+
+    <p class="mt-6 text-center text-sm text-black/60 dark:text-white/60">
+      P.S. If a video doesn’t load, it’s probably shy (or blocked by CORS). MP4/YouTube works best.
+    </p>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-10 pb-20">
+    <div class="grid md:grid-cols-5 gap-8 items-start">
+      <div class="md:col-span-2">
+        <div class="rounded-2xl overflow-hidden border border-black/10 dark:border-white/10 bg-white/60 dark:bg-white/5 shadow-soft">
+          <img src="https://placehold.co/800x1000/ddd/333?text=Artist+Portrait" alt="Artist portrait" class="w-full object-cover" />
+        </div>
+      </div>
+      <div class="md:col-span-3">
+        <h3 class="text-xl sm:text-2xl mb-3">About the Artist</h3>
+        <p class="text-sm sm:text-base text-black/80 dark:text-white/80 leading-relaxed">
+          I paint emotion with restraint—<span class="text-[color:var(--washRed,#9B2C2C)]/80 dark:text-red-300">red for pulse</span>,
+          <span class="text-[color:var(--washYellow,#E3B23C)]/80 dark:text-yellow-300">yellow for light</span>.
+          Between proportion and play, I build pieces that breathe. Also: I crack wise, but my edges are clean.
+        </p>
+        <p class="mt-4 text-sm sm:text-base text-black/60 dark:text-white/60">
+          Fun fact: I alphabetize my brushes and still paint outside the lines. Balance.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="max-w-4xl mx-auto px-6 sm:px-8 lg:px-10 pb-24">
+    <h3 class="text-xl sm:text-2xl text-center mb-2">Let’s create together</h3>
+    <p class="text-sm sm:text-base text-center text-black/60 dark:text-white/60 mb-6">
+      Have an idea? Toss it here. I’ll turn it into something you can hang, frame, or flex.
+    </p>
+
+    <form class="bg-white/70 dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-2xl p-6 sm:p-8 shadow-soft space-y-4 max-w-2xl mx-auto">
+      <div class="grid sm:grid-cols-2 gap-4">
+        <label class="block text-sm">
+          <span class="font-medium">Your Name</span>
+          <input type="text" class="mt-1 w-full rounded-md border border-black/10 dark:border-white/15 bg-white/80 dark:bg-white/5 px-3 py-2 outline-none focus:ring-2 focus:ring-black/10 dark:focus:ring-white/20" placeholder="Da Vinci Fan #27" />
+        </label>
+        <label class="block text-sm">
+          <span class="font-medium">Email</span>
+          <input type="email" class="mt-1 w-full rounded-md border border-black/10 dark:border-white/15 bg-white/80 dark:bg-white/5 px-3 py-2 outline-none focus:ring-2 focus:ring-black/10 dark:focus:ring-white/20" placeholder="you@example.com" />
+        </label>
+      </div>
+      <label class="block text-sm">
+        <span class="font-medium">Project Notes</span>
+        <textarea rows="4" class="mt-1 w-full rounded-md border border-black/10 dark:border-white/15 bg-white/80 dark:bg-white/5 px-3 py-2 outline-none focus:ring-2 focus:ring-black/10 dark:focus:ring-white/20" placeholder="Think warm, textured, with a whisper of red…"></textarea>
+      </label>
+      <div class="flex items-center justify-between gap-3 flex-wrap">
+        <a href="https://instagram.com/artfsy_craftfsy" target="_blank" class="text-sm underline underline-offset-4 hover:opacity-80">Instagram: @artfsy_craftfsy</a>
+        <button type="submit" class="rounded-full px-5 py-2 text-sm font-semibold text-[#4a3e1a] dark:text-yellow-200 bg-[#f5f0d6] dark:bg-yellow-900/30 hover:bg-[#e6dfb3] dark:hover:bg-yellow-900/50 border border-black/5 dark:border-white/10">
+          Send Message
+        </button>
+      </div>
+      <p class="text-[12px] text-black/50 dark:text-white/50 text-center">No spam. No mailing list. Just paint.</p>
+    </form>
+  </section>
+
+  <footer class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10 pb-10 text-center text-xs text-black/60 dark:text-white/60">
+    © <span id="year"></span> artfsy_craftfsy — This website is a canvas too.
+  </footer>
+
+  <!-- Modal -->
+  <div id="videoModal" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
+    <div class="relative mx-auto max-w-4xl h-[80vh] px-6 flex items-center">
+      <div class="relative w-full rounded-2xl overflow-hidden bg-black shadow-soft border border-white/10">
+        <button id="closeModal" class="absolute top-2 right-2 z-10 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold hover:bg-white">Close</button>
+        <div class="relative w-full h-full aspect-video bg-black" id="playerHost"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Theme toggle
+    const btn = document.getElementById('themeToggle');
+    const label = document.getElementById('themeLabel');
+    function updateLabel(){
+      label.textContent = document.documentElement.classList.contains('dark') ? 'Light' : 'Dark';
+    }
+    updateLabel();
+    btn.addEventListener('click', () => {
+      const d = document.documentElement;
+      d.classList.toggle('dark');
+      localStorage.theme = d.classList.contains('dark') ? 'dark' : 'light';
+      updateLabel();
+    });
+
+    // Video modal
+    const modal = document.getElementById('videoModal');
+    const host  = document.getElementById('playerHost');
+    const close = document.getElementById('closeModal');
+
+    function openModal({type, src}) {
+      host.innerHTML = '';
+      if (type === 'youtube') {
+        const id = (src.match(/(?:v=|\/)([0-9A-Za-z_-]{11})/) || [,''])[1];
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+        iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
+        iframe.allowFullscreen = true;
+        iframe.className = 'w-full h-full';
+        host.appendChild(iframe);
+      } else {
+        const v = document.createElement('video');
+        v.src = src;
+        v.controls = true;
+        v.autoplay = true;
+        v.playsInline = true;
+        v.className = 'w-full h-full object-contain bg-black';
+        host.appendChild(v);
+      }
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      host.innerHTML = '';
+      document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('.open-video').forEach(btn => {
+      btn.addEventListener('click', () => openModal({ type: btn.dataset.type, src: btn.dataset.src }));
+    });
+    close.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal(); });
+  </script>
+</body>
+</html>
